@@ -10,6 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <title>Jenny's Beauty Salon</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230E0C08'/%3E%3Ctext y='.9em' font-size='80' x='10' fill='%23C9A96E' font-family='Georgia' font-style='italic'%3EJ%3C/text%3E%3C/svg%3E">
 <style>
 :root {
   --obsidian:#0E0C08; --dark:#1A1610; --dark-mid:#251F14;
@@ -35,6 +37,7 @@ body{font-family:'Palatino Linotype',Georgia,serif;background:var(--obsidian);co
 
 /* ── COVER ── */
 #cover{min-height:100vh;background:var(--obsidian);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 40px;position:relative;overflow:hidden;}
+#cover::before{content:'';position:absolute;inset:0;background:url('images/hero-bg.jpg') center/cover no-repeat;opacity:0.18;z-index:0;}
 #cover::after{content:'';position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(201,169,110,0.07) 0%,transparent 70%);pointer-events:none;}
 .cover-inner{position:relative;z-index:1;max-width:560px;}
 
@@ -42,6 +45,68 @@ body{font-family:'Palatino Linotype',Georgia,serif;background:var(--obsidian);co
 .particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
 .particle{position:absolute;width:2px;height:2px;background:var(--gold);border-radius:50%;opacity:0;animation:float linear infinite;}
 @keyframes float{0%{opacity:0;transform:translateY(100vh) translateX(0)}10%{opacity:0.6}90%{opacity:0.2}100%{opacity:0;transform:translateY(-100px) translateX(var(--drift))}}
+
+/* ── SHOWCASE SECTION ── */
+#showcase{background:var(--cream);padding:80px 40px;}
+.showcase-inner{max-width:1100px;margin:0 auto;}
+.showcase-header{text-align:center;margin-bottom:56px;}
+.showcase-eyebrow{font-size:9px;letter-spacing:6px;text-transform:uppercase;color:var(--gold-dk);font-family:'Trebuchet MS',sans-serif;display:block;margin-bottom:12px;}
+.showcase-title{font-size:clamp(32px,5vw,48px);font-weight:400;color:var(--dark);font-style:italic;line-height:1.15;margin-bottom:16px;}
+.showcase-subtitle{font-size:14px;color:var(--muted);font-family:'Trebuchet MS',sans-serif;font-weight:300;max-width:520px;margin:0 auto;line-height:1.8;}
+.showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px;}
+.showcase-card{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer;border:1px solid rgba(201,169,110,0.15);}
+.showcase-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease, filter 0.6s ease;filter:brightness(0.85);}
+.showcase-card:hover img{transform:scale(1.08);filter:brightness(0.95);}
+.showcase-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,12,8,0.85) 0%,rgba(14,12,8,0.1) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:background 0.4s;}
+.showcase-card:hover .showcase-card-overlay{background:linear-gradient(to top,rgba(14,12,8,0.92) 0%,rgba(14,12,8,0.2) 50%,transparent 100%);}
+.showcase-card-title{font-size:18px;color:var(--gold-lt);font-style:italic;margin-bottom:4px;}
+.showcase-card-desc{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(201,169,110,0.6);font-family:'Trebuchet MS',sans-serif;}
+.showcase-card-price{font-size:11px;color:var(--gold);font-family:'Trebuchet MS',sans-serif;margin-top:6px;letter-spacing:1px;}
+
+/* ── ABOUT SECTION ── */
+#about{background:var(--dark);padding:80px 40px;position:relative;overflow:hidden;}
+#about::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.about-inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img-wrap img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--border);}
+.about-img-wrap::after{content:'';position:absolute;top:16px;left:16px;right:-16px;bottom:-16px;border:1px solid var(--gold);z-index:-1;}
+.about-content{}
+.about-eyebrow{font-size:8px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);font-family:'Trebuchet MS',sans-serif;display:block;margin-bottom:16px;}
+.about-title{font-size:clamp(28px,4vw,42px);font-weight:400;color:var(--gold-lt);font-style:italic;line-height:1.2;margin-bottom:20px;}
+.about-text{font-size:13px;color:rgba(232,213,176,0.5);font-family:'Trebuchet MS',sans-serif;font-weight:300;line-height:2;margin-bottom:24px;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+.about-stat{text-align:center;padding:16px 0;border:1px solid var(--border);}
+.about-stat-val{font-size:28px;color:var(--gold);font-style:italic;display:block;}
+.about-stat-label{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,169,110,0.5);font-family:'Trebuchet MS',sans-serif;margin-top:4px;display:block;}
+.about-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Trebuchet MS',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;padding:14px 36px;cursor:pointer;transition:all 0.4s;position:relative;overflow:hidden;}
+.about-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease;}
+.about-btn:hover::before{transform:scaleX(1);}
+.about-btn:hover{color:var(--obsidian);}
+.about-btn span{position:relative;z-index:1;}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--cream);padding:80px 40px;}
+.testimonials-inner{max-width:980px;margin:0 auto;text-align:center;}
+.testimonials-header{margin-bottom:48px;}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.testimonial-card{background:white;padding:32px 24px;border:1px solid rgba(201,169,110,0.12);text-align:left;position:relative;}
+.testimonial-card::before{content:'\201C';position:absolute;top:16px;right:20px;font-size:60px;color:rgba(201,169,110,0.12);font-family:Georgia,serif;line-height:1;}
+.testimonial-stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:12px;}
+.testimonial-text{font-size:13px;color:var(--muted);font-family:'Trebuchet MS',sans-serif;font-weight:300;line-height:1.8;margin-bottom:16px;font-style:italic;}
+.testimonial-author{font-size:14px;color:var(--dark);font-weight:400;}
+.testimonial-service{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dk);font-family:'Trebuchet MS',sans-serif;margin-top:2px;}
+
+@media(max-width:768px){
+  .showcase-grid{grid-template-columns:1fr 1fr;}
+  .about-inner{grid-template-columns:1fr;}
+  .about-img-wrap::after{display:none;}
+  .testimonials-grid{grid-template-columns:1fr;}
+  #showcase,#about,#testimonials{padding:48px 20px;}
+}
+@media(max-width:480px){
+  .showcase-grid{grid-template-columns:1fr;}
+  .about-stats{grid-template-columns:1fr;}
+}
 
 .cover-eyebrow{font-size:9px;letter-spacing:8px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;font-family:'Trebuchet MS',sans-serif;opacity:0;animation:fadeUp 0.7s 2.2s forwards;}
 .ornament{display:flex;align-items:center;gap:12px;margin:0 auto 24px;width:260px;opacity:0;animation:fadeUp 0.7s 2.4s forwards;}
@@ -452,6 +517,127 @@ a.tab { min-height: 44px; display: inline-flex; align-items: center; }
     <div class="cover-actions">
       <button class="cover-btn" onclick="openCat()"><span>View Service Menu</span></button>
       <button class="cover-btn-outline" onclick="openAppt()">Book Appointment</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SHOWCASE ═══════════════ -->
+<div id="showcase">
+  <div class="showcase-inner">
+    <div class="showcase-header">
+      <span class="showcase-eyebrow">Our Expertise</span>
+      <h2 class="showcase-title">Crafted Beauty Services</h2>
+      <p class="showcase-subtitle">From luxurious facials to stunning makeovers, we offer a complete range of premium beauty treatments tailored to bring out your best self.</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-card" onclick="openTo('haircut')">
+        <img src="images/hair-styling.jpg" alt="Professional hair styling at Jenny's Beauty Salon" onerror="this.src='https://placehold.co/400x533/1A1610/C9A96E/png?text=Hair+Care'">
+        <div class="showcase-card-overlay">
+          <span class="showcase-card-title">Hair Styling</span>
+          <span class="showcase-card-desc">Cuts &bull; Layers &bull; Styling</span>
+          <span class="showcase-card-price">Starting from &#8377;149</span>
+        </div>
+      </div>
+      <div class="showcase-card" onclick="openTo('facials')">
+        <img src="images/facial.jpg" alt="Rejuvenating facial treatment" onerror="this.src='https://placehold.co/400x533/1A1610/C9A96E/png?text=Facials'">
+        <div class="showcase-card-overlay">
+          <span class="showcase-card-title">Facials</span>
+          <span class="showcase-card-desc">Glow &bull; Rejuvenate &bull; Refresh</span>
+          <span class="showcase-card-price">Starting from &#8377;1,199</span>
+        </div>
+      </div>
+      <div class="showcase-card" onclick="openTo('makeup')">
+        <img src="images/makeup.jpg" alt="Professional makeup services" onerror="this.src='https://placehold.co/400x533/1A1610/C9A96E/png?text=Makeup'">
+        <div class="showcase-card-overlay">
+          <span class="showcase-card-title">Makeup</span>
+          <span class="showcase-card-desc">Party &bull; Bridal &bull; Glam</span>
+          <span class="showcase-card-price">Starting from &#8377;1,199</span>
+        </div>
+      </div>
+      <div class="showcase-card" onclick="openTo('nails')">
+        <img src="images/nails.jpg" alt="Nail art and gel polish" onerror="this.src='https://placehold.co/400x533/1A1610/C9A96E/png?text=Nails'">
+        <div class="showcase-card-overlay">
+          <span class="showcase-card-title">Nails</span>
+          <span class="showcase-card-desc">Gel &bull; Art &bull; Extensions</span>
+          <span class="showcase-card-price">Starting from &#8377;499</span>
+        </div>
+      </div>
+      <div class="showcase-card" onclick="openTo('waxing')">
+        <img src="images/waxing-spa.jpg" alt="Premium waxing and spa treatments" onerror="this.src='https://placehold.co/400x533/1A1610/C9A96E/png?text=Spa'">
+        <div class="showcase-card-overlay">
+          <span class="showcase-card-title">Waxing &amp; Spa</span>
+          <span class="showcase-card-desc">Normal &bull; Chocolate &bull; Rica</span>
+          <span class="showcase-card-price">Starting from &#8377;349</span>
+        </div>
+      </div>
+      <div class="showcase-card" onclick="openTo('combos')">
+        <img src="images/bridal.jpg" alt="Bridal and combo packages" onerror="this.src='https://placehold.co/400x533/1A1610/C9A96E/png?text=Combos'">
+        <div class="showcase-card-overlay">
+          <span class="showcase-card-title">Combo Packages</span>
+          <span class="showcase-card-desc">Curated &bull; Value &bull; Premium</span>
+          <span class="showcase-card-price">Starting from &#8377;1,499</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <img src="images/salon-interior.jpg" alt="Inside Jenny's Beauty Salon" onerror="this.src='https://placehold.co/500x625/1A1610/C9A96E/png?text=Jenny%27s+Salon'">
+    </div>
+    <div class="about-content">
+      <span class="about-eyebrow">Since 2010</span>
+      <h2 class="about-title">Where Beauty Blooms in Luxury</h2>
+      <p class="about-text">Jenny's Beauty Salon has been Chennai's trusted destination for premium beauty services for over 15 years. Located in the heart of Anna Nagar, Mogappair, we combine expertise with luxury to deliver a transformative experience every time you visit.</p>
+      <p class="about-text">Our skilled team uses only the finest products and latest techniques to ensure you leave feeling confident, beautiful, and refreshed.</p>
+      <div class="about-stats">
+        <div class="about-stat">
+          <span class="about-stat-val">15+</span>
+          <span class="about-stat-label">Years Experience</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-val">90+</span>
+          <span class="about-stat-label">Services Offered</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-val">10K+</span>
+          <span class="about-stat-label">Happy Clients</span>
+        </div>
+      </div>
+      <button class="about-btn" onclick="openAppt()"><span>Book Your Visit</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<div id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <span class="showcase-eyebrow">Client Love</span>
+      <h2 class="showcase-title">What Our Clients Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">Absolutely love Jenny's! The facials are incredible and the staff is so warm and welcoming. My skin has never looked better.</p>
+        <span class="testimonial-author">Priya Sharma</span>
+        <span class="testimonial-service">Korean Glass Skin Facial</span>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">Got my bridal makeup done here and it was perfect. They understood exactly what I wanted. Highly recommend for any special occasion!</p>
+        <span class="testimonial-author">Anitha Ravi</span>
+        <span class="testimonial-service">Bridal Makeover Package</span>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">Best salon in Mogappair! The hair coloring was done so professionally. Love the luxurious ambiance and attention to detail.</p>
+        <span class="testimonial-author">Kavitha Mohan</span>
+        <span class="testimonial-service">Hair Coloring & Styling</span>
+      </div>
     </div>
   </div>
 </div>
@@ -933,6 +1119,9 @@ function show(key, el) {
 }
 function openCat() {
   document.getElementById('cover').style.display='none';
+  document.getElementById('showcase').style.display='none';
+  document.getElementById('about').style.display='none';
+  document.getElementById('testimonials').style.display='none';
   document.getElementById('catalogue').style.display='block';
   document.getElementById('sec-threading').classList.add('active');
   document.querySelectorAll('a.tab')[0].classList.add('active');
@@ -940,6 +1129,9 @@ function openCat() {
 }
 function openTo(key) {
   document.getElementById('cover').style.display='none';
+  document.getElementById('showcase').style.display='none';
+  document.getElementById('about').style.display='none';
+  document.getElementById('testimonials').style.display='none';
   document.getElementById('catalogue').style.display='block';
   document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
   document.querySelectorAll('a.tab').forEach(function(t){t.classList.remove('active');});
@@ -950,6 +1142,9 @@ function openTo(key) {
 }
 function goBack() {
   document.getElementById('cover').style.display='flex';
+  document.getElementById('showcase').style.display='block';
+  document.getElementById('about').style.display='block';
+  document.getElementById('testimonials').style.display='block';
   document.getElementById('catalogue').style.display='none';
   window.scrollTo(0,0);
 }
